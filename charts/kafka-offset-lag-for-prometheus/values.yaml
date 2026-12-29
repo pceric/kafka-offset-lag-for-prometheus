@@ -7,7 +7,7 @@ fullnameOverride: ""
 replicaCount: 1
 
 #image -- Docker container image
-image: pceric/kafka-offset-lag-for-prometheus:v1.8@sha256:a7628098011572c25dfcbcdc3033b938d5b3a4ba1fb76d3810f3e1b99c7055f6
+image: pceric/kafka-offset-lag-for-prometheus:v1.16@sha256:81a0cc579542be44513bf35c41a232b1a35f2f0cb0adabb5314ede3cdf60ebb8
 #pullPolicy -- Docker container image pull policy
 pullPolicy: IfNotPresent
 
@@ -22,7 +22,7 @@ containerArgs:
   kafka-brokers: ""
   algorithm: sha512
 
-#createKafkaUser -- Should a KafkaUser be created (used with Kafka-Operator)
+#createKafkaUser -- Should a KafkaUser be created (used with the Strimzi Kafka operator; requires Strimzi 0.49.0 or newer for the kafka.strimzi.io/v1 API)
 createKafkaUser: true
 #kafkaCluster -- What KafkaCluster should the KafkaUser have access too?
 kafkaCluster: production

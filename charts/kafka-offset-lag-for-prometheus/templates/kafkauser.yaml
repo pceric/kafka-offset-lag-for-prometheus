@@ -1,5 +1,5 @@
 {{ if .Values.createKafkaUser }}
-apiVersion: kafka.strimzi.io/v1beta1
+apiVersion: kafka.strimzi.io/v1
 kind: KafkaUser
 metadata:
   labels:
@@ -12,15 +12,18 @@ spec:
   authorization:
     type: simple
     acls:
-    - operation: Describe
+    - operations:
+        - Describe
       resource:
         type: cluster
-    - operation: Describe
+    - operations:
+        - Describe
       resource:
         name: "*"
         type: group
         patternType: literal
-    - operation: Describe
+    - operations:
+        - Describe
       resource:
         name: "*"
         type: topic

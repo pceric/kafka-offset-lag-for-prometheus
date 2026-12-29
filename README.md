@@ -2,13 +2,13 @@
 Expose Kafka consumer offset lag to prometheus.
 
 ## Requirements
-Kafka v1.0.0 or higher.  This exporter will only export offsets
+Kafka v1.0.0 or higher (including Kafka 4.x).  This exporter will only export offsets
 stored in Kafka.
 
 ## Getting Started
 This project is designed to run with Docker.
 
-`docker-compose up -d`
+`docker compose up -d`
 
 Use the following ENV vars to change the default options:
 * ACTIVE_ONLY=only show consumers with an active consumer protocol (default false)
@@ -20,7 +20,7 @@ Use the following ENV vars to change the default options:
 * DEBUG=true or false (default false)
 * ALGORITHM=The SASL algorithm sha256 or sha512 as mechanism (default "")
 * ENABLE_CURRENT_OFFSET=Enable current offset consumer group metric (default false)
-* ENABLE_NEW_API=Enables new API, which allows use of optimized Kafka API calls found in v1.0+ (default false)
+* ENABLE_NEW_API=Deprecated and ignored. The Kafka v1.0+ API is always used.
 * GROUP_PATTERN=Regular expression to filter consumer groups (default "")
 
 For TLS support, you can use the following ENV vars:

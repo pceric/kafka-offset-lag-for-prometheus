@@ -7,7 +7,7 @@ fullnameOverride: ""
 replicaCount: 1
 
 #image -- Docker container image
-image: pceric/kafka-offset-lag-for-prometheus:v1.16@sha256:81a0cc579542be44513bf35c41a232b1a35f2f0cb0adabb5314ede3cdf60ebb8
+image: pceric/kafka-offset-lag-for-prometheus:v2.0@sha256:99312141cc8626fbf6b42cdf3efaaba579cfe5f388c9e0911059dacd8b7d6329
 #pullPolicy -- Docker container image pull policy
 pullPolicy: IfNotPresent
 

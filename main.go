@@ -35,8 +35,8 @@ var (
 	groupPattern        = flag.String("group-pattern", "", "Regular expression to filter consumer groups")
 	certFile            = flag.String("certificate", "", "The optional certificate file for client authentication")
 	keyFile             = flag.String("key", "", "The optional key file for client authentication")
-	caFile              = flag.String("ca", "", "The optional certificate authority file for TLS client authentication")
-	skipVerifySSL       = flag.Bool("skip-verify", false, "Optional verify ssl certificates chain")
+	caFile              = flag.String("ca", "", "The optional CA file used to verify the broker certificate (replaces the system root CAs)")
+	skipVerifySSL       = flag.Bool("skip-verify", false, "Skip verification of the broker certificate chain (insecure)")
 	useTLS              = flag.Bool("tls", false, "Use TLS to communicate with the cluster")
 )
 

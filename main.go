@@ -59,25 +59,32 @@ func createTLSConfiguration() (t *tls.Config) {
 	t = &tls.Config{
 		InsecureSkipVerify: *skipVerifySSL,
 	}
-	if *certFile != "" && *keyFile != "" && *caFile != "" {
+	// The certificate/key pair and the CA file are independent options:
+	// a CA on its own verifies the broker against a private CA, and a
+	// client certificate on its own is enough for mTLS when the broker
+	// certificate chains to a public CA. Requiring all three silently
+	// ignored whichever subset was configured.
+	if (*certFile == "") != (*keyFile == "") {
+		log.Fatal("certificate and key must be provided together")
+	}
+	if *certFile != "" {
 		cert, err := tls.LoadX509KeyPair(*certFile, *keyFile)
 		if err != nil {
 			log.Fatal(err)
 		}
-
+		t.Certificates = []tls.Certificate{cert}
+	}
+	if *caFile != "" {
 		caCert, err := os.ReadFile(*caFile)
 		if err != nil {
 			log.Fatal(err)
 		}
 
 		caCertPool := x509.NewCertPool()
-		caCertPool.AppendCertsFromPEM(caCert)
-
-		t = &tls.Config{
-			Certificates:       []tls.Certificate{cert},
-			RootCAs:            caCertPool,
-			InsecureSkipVerify: *skipVerifySSL,
+		if !caCertPool.AppendCertsFromPEM(caCert) {
+			log.Fatalf("failed to parse CA certificate file %q", *caFile)
 		}
+		t.RootCAs = caCertPool
 	}
 	return t
 }

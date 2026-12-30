@@ -86,6 +86,9 @@ func createTLSConfiguration() (t *tls.Config) {
 		}
 		t.RootCAs = caCertPool
 	}
+	if *skipVerifySSL && *caFile != "" {
+		log.Printf("WARNING: skip-verify is set, so the CA file %q is ignored and the broker certificate is not verified", *caFile)
+	}
 	return t
 }
 
@@ -127,7 +130,7 @@ func main() {
 		client, err := sarama.NewClient(strings.Split(*kafkaBrokers, ","), config)
 
 		if err != nil {
-			log.Fatal("Unable to connect to given brokers.")
+			log.Fatalf("Unable to connect to given brokers: %v", err)
 		}
 
 		defer client.Close()
